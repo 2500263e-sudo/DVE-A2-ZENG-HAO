@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="CASTLGLIDE — smart mobile desk responding to users with mobility needs.">
+  <title>CASTLGLIDE — Smart living, within reach.</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="CASTLGLIDE home">
+      <span class="brand-name">CASTLGLIDE</span>
+      <span class="brand-motto">Smart living, within reach.</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#overview">Overview</a>
+      <a href="#product">Product</a>
+      <a href="#interactions">Interactions</a>
+    </nav>
+    <button class="basket" type="button" aria-label="Basket, 0 items">
+      Basket <span class="basket-count" id="basket-count">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="product-layout" id="overview">
+      <div class="viewer-column">
+        <div class="viewer-stage">
+          <div class="stage-caption">CASTLGLIDE <span>·</span> MOBILITY COLLECTION</div>
+          <div class="loader" id="model-status" role="status">Loading 3D product…</div>
+          <model-viewer id="product-viewer"
+            src="./DVEa2.glb"
+            alt="CASTLGLIDE smart mobile desk"
+            camera-controls
+            touch-action="pan-y"
+            camera-orbit="35deg 55deg 135%"
+            camera-target="0m 0.117m 0m"
+            shadow-intensity="0.9"
+            exposure="1"
+            ar
+            ar-modes="webxr scene-viewer quick-look">
+            <button class="hotspot" slot="hotspot-top" data-position="-0.094m 0.232m 0m" data-normal="0 1 0" data-title="A surface within reach" data-copy="A generous, rounded work surface designed to move with you." aria-label="About the tabletop" hidden>01</button>
+            <button class="hotspot" slot="hotspot-post" data-position="-0.09m 0.18m 0.018m" data-normal="0 0 1" data-title="Adjustable height" data-copy="The support raises and lowers to help bring the work surface closer." aria-label="About the adjustable support" hidden>02</button>
+            <button class="hotspot" slot="hotspot-base" data-position="0m 0.08m 0.05m" data-normal="0 0 1" data-title="Mobile base" data-copy="A compact wheeled base helps the desk move around the room." aria-label="About the mobile base" hidden>03</button>
+            <button class="ar-button" slot="ar-button" type="button">View in your space</button>
+          </model-viewer>
+
+          <div class="hotspot-card" id="hotspot-card" hidden aria-live="polite">
+            <button class="card-close" id="close-hotspot-card" type="button" aria-label="Close annotation">×</button>
+            <strong id="hotspot-title"></strong>
+            <p id="hotspot-copy"></p>
+          </div>
+          <div class="viewer-controls" id="interactions">
+            <div class="control-group hotspot-controls">
+              <span class="control-label">Hotspots</span>
+              <button type="button" id="toggle-hotspots" aria-pressed="false">Show</button>
+              <button type="button" id="hide-hotspots" class="selected" aria-pressed="true">Hide</button>
+            </div>
+            <div class="control-group">
+              <span class="control-label">View</span>
+              <button type="button" data-view="front">Front</button>
+              <button type="button" data-view="top">Top</button>
+              <button type="button" data-view="side">Side</button>
+            </div>
+          </div>
+        </div>
+        <div class="animation-bar" aria-label="Animation controls">
+          <span class="control-label">Animations</span>
+          <button type="button" data-animation="table_height">Height</button>
+          <button type="button" data-animation="table_rotate">Rotate</button>
+          <button type="button" data-animation="table_extension">Extension</button>
+          <button type="button" id="play-all">Play all</button>
+          <button type="button" id="pause-animation">Pause</button>
+        </div>
+      </div>
+
+      <section class="product-info" id="product">
+        <p class="eyebrow">CASTLERY · INDEPENDENT CONCEPT</p>
+        <h1>CASTLGLIDE</h1>
+        <p class="product-description">Smart mobile desk responding to users with mobility needs.</p>
+
+        <div class="finish-picker">
+          <div class="finish-heading">
+            <span>Finish</span>
+            <span class="finish-current" id="finish-current">Original wood</span>
+          </div>
+          <div class="swatches" role="group" aria-label="Choose a material finish">
+            <button class="swatch swatch-original is-active" type="button" data-variant="original wood" data-label="Original wood" aria-label="Original wood finish" aria-pressed="true"></button>
+            <button class="swatch swatch-light" type="button" data-variant="light wood" data-label="Light wood" aria-label="Light wood finish" aria-pressed="false"></button>
+            <button class="swatch swatch-metal" type="button" data-variant="metal" data-label="Metal" aria-label="Metal finish" aria-pressed="false"></button>
+          </div>
+        </div>
+
+        <p class="price">SGD 1,199</p>
+        <button class="primary-cta" id="add-to-basket" type="button">Add to basket</button>
+        <button class="secondary-cta" id="consultation" type="button">Experience in store</button>
+        <p class="service-line"><span>✓</span> Designed around everyday mobility</p>
+        <p class="service-line"><span>✓</span> Three considered material finishes</p>
+        <p class="service-line"><span>✓</span> Interactive 3D and AR preview</p>
+        <p class="concept-note">Independent student concept for Castlery. Not affiliated with or endorsed by Castlery.</p>
+      </section>
+    </section>
+
+    <section class="feature-strip" aria-label="Product features">
+      <article><span>01</span><h2>Move with ease</h2><p>A mobile desk concept shaped around changing needs and spaces.</p></article>
+      <article><span>02</span><h2>Find your fit</h2><p>Explore three finishes and adjust the desk to your preferred position.</p></article>
+      <article><span>03</span><h2>See it in context</h2><p>Use the interactive viewer or open the model in augmented reality.</p></article>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>CASTLGLIDE</span><span>Smart living, within reach.</span><span>Student concept · Singapore</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js?v=3"></script>
+</body>
+</html>
+
+
